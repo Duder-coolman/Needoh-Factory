@@ -8,27 +8,32 @@ local PetConfigs = {
 			["MultMax"] = 115,
 			["MultMin"] = 110,
 			["GemMult"] = 100,
+			["Image"] = "rbxassetid://102778395237151"
 		},
 		[2] = {
 			["PetName"] = "Dog",
-			["Chance"] = 25,
+			["Chance"] = 80,
 			["MultMax"] = 125,
 			["MultMin"] = 115, 
 			["GemMult"] = 100,
+			["Image"] = "rbxassetid://130573390576764"
+
 		},
 		[3] = {
 			["PetName"] = "Bunny",
-			["Chance"] = 20,
+			["Chance"] = 95,
 			["MultMax"] = 140,
 			["MultMin"] = 125,	
 			["GemMult"] = 110,
+			["Image"] = "rbxassetid://109400398280208"
 		},
 		[4] = {
 			["PetName"] = "Fox",
-			["Chance"] = 5,
+			["Chance"] = 100,
 			["MultMax"] = 155,
 			["MultMin"] = 140,	
 			["GemMult"] = 120,
+			["Image"] = "rbxassetid://89823660460996"
 		},
 		
 	},
@@ -41,27 +46,31 @@ local PetConfigs = {
 			["MultMax"] = 130,
 			["MultMin"] = 120,	
 			["GemMult"] = 100,
+			["Image"] = "rbxassetid://102778395237151" -- change to actual Image
 		},
 		[2] = {
 			["PetName"] = "Pig",
-			["Chance"] = 21,
+			["Chance"] = 81,
 			["MultMax"] = 140,
 			["MultMin"] = 130,
 			["GemMult"] = 100,
+			["Image"] = "rbxassetid://102778395237151" -- change to actual Image
 		},
 		[3] = {
 			["PetName"] = "Cow",
-			["Chance"] = 15,
+			["Chance"] = 96,
 			["MultMax"] = 160,
 			["MultMin"] = 150,	
 			["GemMult"] = 130,
+			["Image"] = "rbxassetid://102778395237151" -- change to actual Image
 		},
 		[4] = {
 			["PetName"] = "Sheep",
-			["Chance"] = 4,
+			["Chance"] = 100,
 			["MultMax"] = 170,
 			["MultMin"] = 160,	
 			["GemMult"] = 140,
+			["Image"] = "rbxassetid://102778395237151" -- change to actual Image
 		},
 	},
 	["ForestEgg"] = {
@@ -73,27 +82,31 @@ local PetConfigs = {
 			["MultMax"] = 165,
 			["MultMin"] = 155,	
 			["GemMult"] = 100,
+			["Image"] = "rbxassetid://102778395237151" -- change to actual Image
 		},
 		[2] = {
 			["PetName"] = "Frog",
-			["Chance"] = 20,
+			["Chance"] = 85,
 			["MultMax"] = 175,
 			["MultMin"] = 165,	
 			["GemMult"] = 100,
+			["Image"] = "rbxassetid://102778395237151" -- change to actual Image
 		},
 		[3] = {
 			["PetName"] = "Bat",
-			["Chance"] = 20,
+			["Chance"] = 97,
 			["MultMax"] = 185,
 			["MultMin"] = 175,	
 			["GemMult"] = 150,
+			["Image"] = "rbxassetid://102778395237151" -- change to actual Image
 		},
 		[4] = {
 			["PetName"] = "Mushy",
-			["Chance"] = 3,
+			["Chance"] = 100,
 			["MultMax"] = 200,
 			["MultMin"] = 185,	
 			["GemMult"] = 170,
+			["Image"] = "rbxassetid://102778395237151" -- change to actual Image
 		},
 	},
 	["SnowEgg"] = {
@@ -105,29 +118,47 @@ local PetConfigs = {
 			["MultMax"] = 180,
 			["MultMin"] = 175,
 			["GemMult"] = 100,
+			["Image"] = "rbxassetid://102778395237151" -- change to actual Image
 		},
 		[2] = {
 			["PetName"] = "Snow Fox",
-			["Chance"] = 25,
+			["Chance"] = 80,
 			["MultMax"] = 190,
 			["MultMin"] = 180,	
 			["GemMult"] = 100,
+			["Image"] = "rbxassetid://102778395237151" -- change to actual Image
 		},
 		[3] = {
 			["PetName"] = "Penguin",
-			["Chance"] = 18,
+			["Chance"] = 98,
 			["MultMax"] = 200,
 			["MultMin"] = 190,
 			["GemMult"] = 180,
+			["Image"] = "rbxassetid://102778395237151" -- change to actual Image
 		},
 		[4] = {
 			["PetName"] = "Walrus",
-			["Chance"] = 2,
+			["Chance"] = 100,
 			["MultMax"] = 250,
 			["MultMin"] = 200,
 			["GemMult"] = 200,
+			["Image"] = "rbxassetid://102778395237151" -- change to actual Image
 		},
 	}
 }
+
+function PetConfigs.GetPetInfo(petName)
+	for eggName, eggData in pairs(PetConfigs) do
+		if type(eggData) == "table" then
+			for i = 1, eggData.Pets or 0 do
+				local petInfo = eggData[i]
+				if petInfo and petInfo.PetName == petName then
+					return petInfo
+				end
+			end
+		end
+	end
+end
+
 
 return PetConfigs
