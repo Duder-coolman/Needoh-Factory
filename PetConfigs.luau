@@ -8,7 +8,8 @@ local PetConfigs = {
 			["MultMax"] = 115,
 			["MultMin"] = 110,
 			["GemMult"] = 100,
-			["Image"] = "rbxassetid://102778395237151"
+			["Image"] = "rbxassetid://102778395237151",
+			["Border"] = {45, 182, 21}
 		},
 		[2] = {
 			["PetName"] = "Dog",
@@ -16,7 +17,8 @@ local PetConfigs = {
 			["MultMax"] = 125,
 			["MultMin"] = 115, 
 			["GemMult"] = 100,
-			["Image"] = "rbxassetid://130573390576764"
+			["Image"] = "rbxassetid://130573390576764",
+			["Border"] = {79, 147, 241}
 
 		},
 		[3] = {
@@ -25,7 +27,8 @@ local PetConfigs = {
 			["MultMax"] = 140,
 			["MultMin"] = 125,	
 			["GemMult"] = 110,
-			["Image"] = "rbxassetid://109400398280208"
+			["Image"] = "rbxassetid://109400398280208",
+			["Border"] = {132, 15, 182}
 		},
 		[4] = {
 			["PetName"] = "Fox",
@@ -33,7 +36,8 @@ local PetConfigs = {
 			["MultMax"] = 155,
 			["MultMin"] = 140,	
 			["GemMult"] = 120,
-			["Image"] = "rbxassetid://89823660460996"
+			["Image"] = "rbxassetid://89823660460996",
+			["Border"] = {241, 149, 36}
 		},
 		
 	},
@@ -46,7 +50,8 @@ local PetConfigs = {
 			["MultMax"] = 130,
 			["MultMin"] = 120,	
 			["GemMult"] = 100,
-			["Image"] = "rbxassetid://102778395237151" -- change to actual Image
+			["Image"] = "rbxassetid://102778395237151", -- change to actual Image
+			["Border"] = {45, 182, 21}
 		},
 		[2] = {
 			["PetName"] = "Pig",
@@ -54,7 +59,8 @@ local PetConfigs = {
 			["MultMax"] = 140,
 			["MultMin"] = 130,
 			["GemMult"] = 100,
-			["Image"] = "rbxassetid://102778395237151" -- change to actual Image
+			["Image"] = "rbxassetid://102778395237151", -- change to actual Image
+			["Border"] = {79, 147, 241}
 		},
 		[3] = {
 			["PetName"] = "Cow",
@@ -62,7 +68,8 @@ local PetConfigs = {
 			["MultMax"] = 160,
 			["MultMin"] = 150,	
 			["GemMult"] = 130,
-			["Image"] = "rbxassetid://102778395237151" -- change to actual Image
+			["Image"] = "rbxassetid://102778395237151", -- change to actual Image
+			["Border"] = {132, 15, 182}
 		},
 		[4] = {
 			["PetName"] = "Sheep",
@@ -70,7 +77,8 @@ local PetConfigs = {
 			["MultMax"] = 170,
 			["MultMin"] = 160,	
 			["GemMult"] = 140,
-			["Image"] = "rbxassetid://102778395237151" -- change to actual Image
+			["Image"] = "rbxassetid://102778395237151", -- change to actual Image
+			["Border"] = {241, 149, 36}
 		},
 	},
 	["ForestEgg"] = {
@@ -82,7 +90,8 @@ local PetConfigs = {
 			["MultMax"] = 165,
 			["MultMin"] = 155,	
 			["GemMult"] = 100,
-			["Image"] = "rbxassetid://102778395237151" -- change to actual Image
+			["Image"] = "rbxassetid://102778395237151", -- change to actual Image
+			["Border"] = {45, 182, 21}
 		},
 		[2] = {
 			["PetName"] = "Frog",
@@ -90,7 +99,8 @@ local PetConfigs = {
 			["MultMax"] = 175,
 			["MultMin"] = 165,	
 			["GemMult"] = 100,
-			["Image"] = "rbxassetid://102778395237151" -- change to actual Image
+			["Image"] = "rbxassetid://102778395237151", -- change to actual Image
+			["Border"] = {79, 147, 241}
 		},
 		[3] = {
 			["PetName"] = "Bat",
@@ -98,7 +108,8 @@ local PetConfigs = {
 			["MultMax"] = 185,
 			["MultMin"] = 175,	
 			["GemMult"] = 150,
-			["Image"] = "rbxassetid://102778395237151" -- change to actual Image
+			["Image"] = "rbxassetid://102778395237151", -- change to actual Image
+			["Border"] = {132, 15, 182}
 		},
 		[4] = {
 			["PetName"] = "Mushy",
@@ -106,7 +117,8 @@ local PetConfigs = {
 			["MultMax"] = 200,
 			["MultMin"] = 185,	
 			["GemMult"] = 170,
-			["Image"] = "rbxassetid://102778395237151" -- change to actual Image
+			["Image"] = "rbxassetid://102778395237151", -- change to actual Image
+			["Border"] = {241, 149, 36}
 		},
 	},
 	["SnowEgg"] = {
@@ -118,7 +130,8 @@ local PetConfigs = {
 			["MultMax"] = 180,
 			["MultMin"] = 175,
 			["GemMult"] = 100,
-			["Image"] = "rbxassetid://102778395237151" -- change to actual Image
+			["Image"] = "rbxassetid://102778395237151", -- change to actual Image
+			["Border"] = {45, 182, 21}
 		},
 		[2] = {
 			["PetName"] = "Snow Fox",
@@ -126,7 +139,8 @@ local PetConfigs = {
 			["MultMax"] = 190,
 			["MultMin"] = 180,	
 			["GemMult"] = 100,
-			["Image"] = "rbxassetid://102778395237151" -- change to actual Image
+			["Image"] = "rbxassetid://102778395237151", -- change to actual Image
+			["Border"] = {79, 147, 241}
 		},
 		[3] = {
 			["PetName"] = "Penguin",
@@ -134,7 +148,8 @@ local PetConfigs = {
 			["MultMax"] = 200,
 			["MultMin"] = 190,
 			["GemMult"] = 180,
-			["Image"] = "rbxassetid://102778395237151" -- change to actual Image
+			["Image"] = "rbxassetid://102778395237151", -- change to actual Image
+			["Border"] = {132, 15, 182}
 		},
 		[4] = {
 			["PetName"] = "Walrus",
@@ -142,7 +157,8 @@ local PetConfigs = {
 			["MultMax"] = 250,
 			["MultMin"] = 200,
 			["GemMult"] = 200,
-			["Image"] = "rbxassetid://102778395237151" -- change to actual Image
+			["Image"] = "rbxassetid://102778395237151", -- change to actual Image
+			["Border"] = {241, 149, 36}
 		},
 	}
 }
