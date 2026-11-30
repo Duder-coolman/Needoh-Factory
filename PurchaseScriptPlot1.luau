@@ -1,7 +1,6 @@
 local MergeModule = require(game.ServerScriptService:WaitForChild("MergeModule"))
 local StartupModule = require(game.ServerScriptService:WaitForChild("StartupModule"))
 local replicatedStorage = game:GetService("ReplicatedStorage")
-local Tier1PreFab = replicatedStorage:WaitForChild("Droppers"):WaitForChild("01")
 local debounce = true
 local Purchase1Btn = script.Parent:WaitForChild("Purchase1Btn")
 local Purchase5Btn = script.Parent:WaitForChild("Purchase5Btn")
@@ -12,11 +11,27 @@ local Btn1Bill = Purchase1Btn:WaitForChild("Btn1Billboard"):WaitForChild("Btn1Pr
 local Btn5Bill = Purchase5Btn:WaitForChild("Btn5Billboard"):WaitForChild("Btn5Price")
 local Btn25Bill = Purchase25Btn:WaitForChild("Btn25Billboard"):WaitForChild("Btn25Price")
 local Btn100Bill = Purchase100Btn:WaitForChild("Btn100Billboard"):WaitForChild("Btn100Price")
+local Players = game:GetService("Players")
 
 local function SpawnTier1(plotfolder)
+	local plr = nil
+	for _, player in ipairs(Players:GetPlayers()) do
+		local plotNumValue = player:FindFirstChild("PlotNumber").Value
+		if tostring(plotNumValue) == plotfolder.Name or plotNumValue == tonumber(plotfolder.Name) then
+			print(player)
+			plr = player
+			break
+		end
+	end
+	
+	local Upgrades = plr:WaitForChild("Upgrades")
+	local TierNum = Upgrades:WaitForChild("TierUpgrade")
+	
 	local rowsFolder = plotfolder:FindFirstChild("Rows")
 	if not rowsFolder then return end
-
+	
+	
+	
 	for r = 1, 10 do 
 		local row = rowsFolder:FindFirstChild(string.format("%02d", r))
 		if row and row:FindFirstChild("Slots") then
@@ -24,7 +39,9 @@ local function SpawnTier1(plotfolder)
 				local slot = row.Slots:FindFirstChild(string.format("%02d", s))
 
 				if slot and #slot:GetChildren() == 0 then
-					local newNeedoh = Tier1PreFab:Clone()
+					local Tier = replicatedStorage:WaitForChild("Droppers"):FindFirstChild(string.format("%02d", TierNum.Value))
+					
+					local newNeedoh = Tier:Clone()
 					local targetCFrame = slot.CFrame * CFrame.Angles(0, math.rad(180), 0) * CFrame.new(0, 1,2)
 
 					if newNeedoh:IsA("Model") then
@@ -72,6 +89,7 @@ local function setupButton(button, amount)
 			local PlotNum = player.PlotNumber
 			local DroppersOwned = player:WaitForChild("DroppersOwned")
 			local LastPrice = player:WaitForChild("DropperPrice")
+			local amount = amount * player.Upgrades.TierUpgrade.Value
 
 			local Cost, NewLastPrice = calculatePurchase(amount, DroppersOwned.Value)
 

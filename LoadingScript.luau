@@ -11,12 +11,11 @@ local Shine = Background:WaitForChild("Shine")
 local clickDebounce = false
 local ShineRotVal = 0
 
-local loadingList = {"loading", "loading.", "loading..", "loading..."}
+local loadingList = {"Loading", "Loading.", "Loading..", "Loading..."}
 local loadingListVal = 1
 
 LoadingScreen.Enabled = true
-
-wait(1)
+task.wait(1)
 local function GetRidOfLoadingScreen()
 	local End = false
 	while not End do
@@ -30,6 +29,15 @@ local function GetRidOfLoadingScreen()
 		end
 	end
 end
+playBtn.MouseButton1Click:Connect(function()
+	if clickDebounce then return end
+	clickDebounce = true
+	GetRidOfLoadingScreen()
+end)
+
+task.delay(2, function()
+	playBtn.Parent.Visible = true 
+end)
 
 while loadingFill.Size.X.Scale < 0.99 do
 	local size = loadingFill.Size.X.Scale
@@ -55,13 +63,8 @@ while loadingFill.Size.X.Scale < 0.99 do
 
 		
 	wait(0.05)
-	playBtn.MouseButton1Click:Connect(function()
-		if clickDebounce then return end
-		clickDebounce = true
-		GetRidOfLoadingScreen()
-	end)
+	
 	if loadingFill.Size.X.Scale >= 0.99 then
 		GetRidOfLoadingScreen()
 	end
 end
-

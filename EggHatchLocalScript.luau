@@ -136,3 +136,6 @@ for _, gui in pairs(GuiFolder:GetChildren()) do
 		end
 	end)
 end
+
+
+refreshInventory()
