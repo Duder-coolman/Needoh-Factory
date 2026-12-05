@@ -3,7 +3,16 @@ local MPS = game:GetService("MarketplaceService")
 local player = game.Players.LocalPlayer
 local HatchAction = RS:WaitForChild("HatchFunction")
 local GetInvFunc = RS:WaitForChild("GetPlayerInventory")
+local PetAction = RS:WaitForChild("PetActions")
+local update = RS:WaitForChild("UpdateInventory")
 local PetConfigs = require(RS:WaitForChild("PetConfigs"))
+
+local WarningGui = script.Parent.Parent:WaitForChild("WarningGui")
+local ConfirmationGui = WarningGui:WaitForChild("ConfirmationPopup")
+local ConfirmNo = ConfirmationGui:WaitForChild("No")
+local ConfirmYes = ConfirmationGui:WaitForChild("Yes")
+local ConfirmMainText = ConfirmationGui:WaitForChild("MainText")
+local ConfirmSubText = ConfirmationGui:WaitForChild("SubText")
 
 local Hatching = false
 local AutoHatching = false
@@ -13,6 +22,27 @@ local InventoryFrame = Inv:WaitForChild("Pets"):WaitForChild("ScrollingFrame"):W
 local PetCard = RS:WaitForChild("PetCard")
 local InvPadding = RS:WaitForChild("Padding")
 local refreshing  = false
+
+-- Pet actions
+local deletepetid = nil
+
+ConfirmNo.MouseButton1Click:Connect(function()
+	if deletepetid then 
+		deletepetid = nil
+	end
+	ConfirmationGui.Visible = false
+end)
+ConfirmYes.MouseButton1Click:Connect(function()
+	if deletepetid then
+		print("Confirmed deletion request for pet:", deletepetid)
+		PetAction:FireServer("Delete", deletepetid)
+		deletepetid = nil
+	end
+	ConfirmationGui.Visible = false
+end)
+
+
+
 local function refreshInventory()
 	if refreshing then return end
 	refreshing = true
@@ -34,9 +64,7 @@ local function refreshInventory()
 	for _, petData in ipairs(pets) do
 		if petData.UniqueID then
 			local newPet = PetCard:Clone()
-			newPet.Parent = InventoryFrame
-
-
+			
 			newPet.Name = petData.UniqueID
 			newPet.CashMult.Text = string.format("%.1f", (petData.CMultiplier / 100)) .. " x"
 			newPet.GemMult.Text = string.format("%.1f", (petData.GMultiplier / 100)) .. " x"
@@ -55,6 +83,29 @@ local function refreshInventory()
 			newPet.PetImage.Image = petImage
 			local petBorder = petInfo and petInfo.Border or "0,0,0"
 			newPet.Border.Color = Color3.fromRGB(petBorder[1], petBorder[2], petBorder[3])
+			newPet.Parent = InventoryFrame
+			
+			
+			local delete = newPet:FindFirstChild("Delete")
+			local equip = newPet:FindFirstChild("PetImage")
+			local lock = newPet:FindFirstChild("Lock")
+			local UUID = newPet.Name
+			local lockedvalue = newPet:FindFirstChild("Locked")
+
+			-- Deal with delete
+			delete.MouseButton1Click:Connect(function()
+				deletepetid = petData.UniqueID
+				ConfirmMainText.Text = "Are you sure you want to delete " ..  petData.Name .. "? "
+				ConfirmSubText.Text = "This is not reversable!"
+				ConfirmationGui.Visible = true
+			end)
+
+			--Deal with equip
+			equip.MouseButton1Click:Connect(function()
+				
+			end)
+			
+			-- Deal with lock
 		end
 	end
 	for _, pads in pairs(InventoryFrame:GetChildren()) do
@@ -67,8 +118,15 @@ local function refreshInventory()
 		local invpad = InvPadding:Clone()
 		invpad.Parent = InventoryFrame
 	end
+	
+
+	
+	
+	
+	
+	
 	print("refreshed inv")
-	wait(5)
+	wait(0.3)
 	refreshing = false
 end
 
@@ -90,7 +148,7 @@ end
 local function RequestHatch(eggName, amount)
 	if Hatching then return end
 	Hatching = true
-	print("Plyer Invokes server")
+	print("Player Invokes server")
 
 	local success, hatchedPets = pcall(function()
 		return HatchAction:InvokeServer(eggName, amount)
@@ -136,6 +194,12 @@ for _, gui in pairs(GuiFolder:GetChildren()) do
 		end
 	end)
 end
+
+--update from the server
+update.OnClientEvent:Connect(function()
+	refreshInventory()
+	print("successfully refreshed after action")
+end)
 
 
 refreshInventory()

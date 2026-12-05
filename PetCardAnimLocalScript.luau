@@ -21,11 +21,5 @@ for _, btn in pairs(slot:GetChildren()) do
 			local tween = TS:Create(btn, TweenInfo.new(0.1), {Size = btnSize}) tween:Play()
 		end)
 
-
-		btn.MouseButton1Click:Connect(function()
-			local action = btn.Name
-			local petId = slot.Name
-			PetActions:FireServer(action, petId)
-		end)
 	end
 end 
