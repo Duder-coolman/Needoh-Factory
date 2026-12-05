@@ -48,6 +48,7 @@ function MergeModule.RebuildPlot(plotFolder, totalOwned)
 				end
 
 			end
+			task.wait()
 
 		end
 
@@ -83,6 +84,7 @@ function MergeModule.RebuildPlot(plotFolder, totalOwned)
 			end
 			tierCounts[currentTier] = tierCounts[currentTier] - 1
 		end
+		task.wait()
 	end
 end
 
