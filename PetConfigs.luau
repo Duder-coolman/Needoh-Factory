@@ -1,7 +1,8 @@
 local PetConfigs = {
 	["BasicEgg"] = {
-		["Cost"] = 100,
+		["Cost"] = 50,
 		["Pets"] = 4,
+		["Image"] = "rbxassetid://75055497269076",
 		[1] = {
 			["PetName"] = "Cat",
 			["Chance"] = 50,
@@ -44,13 +45,14 @@ local PetConfigs = {
 	["FarmEgg"] = {
 		["Cost"] = 250,
 		["Pets"] = 4,
+		["Image"] = "rbxassetid://126626485758021",
 		[1] = {
 			["PetName"] = "Chicken",
 			["Chance"] = 60,
 			["MultMax"] = 130,
 			["MultMin"] = 120,	
 			["GemMult"] = 100,
-			["Image"] = "rbxassetid://102778395237151", -- change to actual Image
+			["Image"] = "rbxassetid://76087732539642",
 			["Border"] = {45, 182, 21}
 		},
 		[2] = {
@@ -59,7 +61,7 @@ local PetConfigs = {
 			["MultMax"] = 140,
 			["MultMin"] = 130,
 			["GemMult"] = 100,
-			["Image"] = "rbxassetid://102778395237151", -- change to actual Image
+			["Image"] = "rbxassetid://110205541423177", 
 			["Border"] = {79, 147, 241}
 		},
 		[3] = {
@@ -68,7 +70,7 @@ local PetConfigs = {
 			["MultMax"] = 160,
 			["MultMin"] = 150,	
 			["GemMult"] = 130,
-			["Image"] = "rbxassetid://102778395237151", -- change to actual Image
+			["Image"] = "rbxassetid://86581052983857", 
 			["Border"] = {132, 15, 182}
 		},
 		[4] = {
@@ -77,20 +79,21 @@ local PetConfigs = {
 			["MultMax"] = 170,
 			["MultMin"] = 160,	
 			["GemMult"] = 140,
-			["Image"] = "rbxassetid://102778395237151", -- change to actual Image
+			["Image"] = "rbxassetid://70778574567977", 
 			["Border"] = {241, 149, 36}
 		},
 	},
 	["ForestEgg"] = {
 		["Cost"] = 500,	
 		["Pets"] = 4,
+		["Image"] = "rbxassetid://111682867193369",
 		[1] = {
 			["PetName"] = "Bear",
 			["Chance"] = 57,
 			["MultMax"] = 165,
 			["MultMin"] = 155,	
 			["GemMult"] = 100,
-			["Image"] = "rbxassetid://102778395237151", -- change to actual Image
+			["Image"] = "rbxassetid://108425042762155", 
 			["Border"] = {45, 182, 21}
 		},
 		[2] = {
@@ -99,7 +102,7 @@ local PetConfigs = {
 			["MultMax"] = 175,
 			["MultMin"] = 165,	
 			["GemMult"] = 100,
-			["Image"] = "rbxassetid://102778395237151", -- change to actual Image
+			["Image"] = "rbxassetid://125343593356924", 
 			["Border"] = {79, 147, 241}
 		},
 		[3] = {
@@ -108,7 +111,7 @@ local PetConfigs = {
 			["MultMax"] = 185,
 			["MultMin"] = 175,	
 			["GemMult"] = 150,
-			["Image"] = "rbxassetid://102778395237151", -- change to actual Image
+			["Image"] = "rbxassetid://130385931056868", 
 			["Border"] = {132, 15, 182}
 		},
 		[4] = {
@@ -117,20 +120,21 @@ local PetConfigs = {
 			["MultMax"] = 200,
 			["MultMin"] = 185,	
 			["GemMult"] = 170,
-			["Image"] = "rbxassetid://102778395237151", -- change to actual Image
+			["Image"] = "rbxassetid://107357003475625",
 			["Border"] = {241, 149, 36}
 		},
 	},
 	["SnowEgg"] = {
 		["Cost"] = 1000,
 		["Pets"] = 4,
+		["Image"] = "rbxassetid://125554850791758",
 		[1] = {
 			["PetName"] = "Polar Bear",
 			["Chance"] = 55,
 			["MultMax"] = 180,
 			["MultMin"] = 175,
 			["GemMult"] = 100,
-			["Image"] = "rbxassetid://102778395237151", -- change to actual Image
+			["Image"] = "rbxassetid://92369186534818", 
 			["Border"] = {45, 182, 21}
 		},
 		[2] = {
@@ -139,7 +143,7 @@ local PetConfigs = {
 			["MultMax"] = 190,
 			["MultMin"] = 180,	
 			["GemMult"] = 100,
-			["Image"] = "rbxassetid://102778395237151", -- change to actual Image
+			["Image"] = "rbxassetid://112961575906688", 
 			["Border"] = {79, 147, 241}
 		},
 		[3] = {
@@ -148,7 +152,7 @@ local PetConfigs = {
 			["MultMax"] = 200,
 			["MultMin"] = 190,
 			["GemMult"] = 180,
-			["Image"] = "rbxassetid://102778395237151", -- change to actual Image
+			["Image"] = "rbxassetid://105330024826723", 
 			["Border"] = {132, 15, 182}
 		},
 		[4] = {
@@ -157,7 +161,7 @@ local PetConfigs = {
 			["MultMax"] = 250,
 			["MultMin"] = 200,
 			["GemMult"] = 200,
-			["Image"] = "rbxassetid://102778395237151", -- change to actual Image
+			["Image"] = "rbxassetid://81366014047679",
 			["Border"] = {241, 149, 36}
 		},
 	}

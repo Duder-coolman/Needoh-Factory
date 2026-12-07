@@ -4,7 +4,6 @@ local HatchAction = RS:WaitForChild("HatchFunction")
 local PetConfigs = require(RS:WaitForChild("PetConfigs"))
 local PetInventoryModule = require(script.Parent:WaitForChild("PetInventoryModule"))
 local getInventoryFunc = RS:WaitForChild("GetPlayerInventory")
-
 HatchAction.OnServerInvoke = function(player, EggName, Amount)
 	print(player, "requesting", Amount, "pets From", EggName)
 	local hatchedPets = {}
@@ -37,7 +36,8 @@ HatchAction.OnServerInvoke = function(player, EggName, Amount)
 				CMultiplier = CMult, 
 				GMultiplier = ChoosenPet.GemMult,
 				Locked = false,
-				Equipped = false
+				Equipped = false,
+				Image = ChoosenPet.Image
 			}
 			local success, message = pcall(function()
 				PetInventoryModule.AddPetToInv(player, petData)

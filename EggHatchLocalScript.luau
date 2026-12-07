@@ -1,3 +1,4 @@
+local player = game.Players.LocalPlayer
 local RS = game:GetService("ReplicatedStorage")
 local MPS = game:GetService("MarketplaceService")
 local player = game.Players.LocalPlayer
@@ -46,10 +47,17 @@ end)
 local function refreshInventory()
 	if refreshing then return end
 	refreshing = true
-	local inv = GetInvFunc:InvokeServer()
-	local pets = inv.pets
-	local equipped = inv.EquippedPets
-
+	local success, inv = pcall(function()
+		return GetInvFunc:InvokeServer()
+	end)
+	if not success or typeof(inv) ~= "table" or typeof(inv.pets) ~= "table" then
+		warn("invalid invenroty from server")
+		refreshing = false
+		return
+	end
+	local pets = inv.pets or {}
+	local equipped = inv.EquippedPets or {}
+	
 	table.sort(pets, function(a, b)
 		return a.CMultiplier > b.CMultiplier
 	end)
@@ -81,7 +89,7 @@ local function refreshInventory()
 			local petInfo = PetConfigs.GetPetInfo(petData.Name)
 			local petImage = petInfo and petInfo.Image or "rbxassetid://113689420886828"
 			newPet.PetImage.Image = petImage
-			local petBorder = petInfo and petInfo.Border or "0,0,0"
+			local petBorder = petInfo and petInfo.Border or {0,0,0}
 			newPet.Border.Color = Color3.fromRGB(petBorder[1], petBorder[2], petBorder[3])
 			newPet.Parent = InventoryFrame
 			
@@ -106,6 +114,9 @@ local function refreshInventory()
 			end)
 			
 			-- Deal with lock
+			lock.MouseButton1Click:Connect(function()
+				
+			end)
 		end
 	end
 	for _, pads in pairs(InventoryFrame:GetChildren()) do
@@ -145,6 +156,198 @@ local function OwnsTripleHatch()
 	return success and owns
 end
 
+
+--Variables for hatching animation
+local StarterGui = script.Parent.Parent
+local HatchGui = StarterGui:WaitForChild("EggOpeningScreen")
+local RightSide = StarterGui:WaitForChild("RightSideGui")
+local LeftSide = StarterGui:WaitForChild("LeftSideGUI")
+local AutoHatchFrame = HatchGui:WaitForChild("AutoHatchFrame")
+local AutoHatchButton = AutoHatchFrame:WaitForChild("AutoHatchValue")
+local EggFrame = HatchGui:WaitForChild("EggFrame")
+local ImageHolder = HatchGui:WaitForChild("ImageHolder")
+
+local function DisplayHatchingAnimation(eggName, HatchedPets, amount)
+	for _, frame in pairs(RightSide:GetChildren()) do
+		if frame:IsA("Frame") then
+			frame.Visible = false
+		end
+	end
+	for _, frame in pairs(LeftSide:GetChildren()) do
+		if frame:IsA("Frame") then 
+			frame.Visible = false
+		end
+	end
+	
+	local egg = PetConfigs[eggName]
+	local eggImage = egg.Image
+	
+	HatchGui.Enabled = true
+
+	for i = 1, amount do
+		task.spawn(function()
+			local frame = ImageHolder:WaitForChild(i)
+			local image = frame:WaitForChild("Image")
+			local name = frame:WaitForChild("Name")
+			image.Image = eggImage
+			frame.Parent = EggFrame
+			task.wait(0.3)
+			image.Rotation = -20
+			task.wait(0.3) 
+			image.Rotation = 20
+			task.wait(0.2)
+			image.Rotation = -20
+			task.wait(0.2)
+			image.Rotation = 20
+			task.wait(0.15)
+			image.Rotation = -10
+			task.wait(0.15)
+			image.Rotation = 0
+			local OrgiSize = image.Size
+			for i = 1,15 do
+				image.Size = image.Size + UDim2.new(0.01,0,0.01,0)
+				wait(0.01)
+			end
+			local pet = HatchedPets[i]
+			local petImage = pet.Image
+			local petName = pet.Name
+			name.Text = petName
+			name.Visible = true
+			
+			image.Image = petImage
+			image.Size = OrgiSize - UDim2.new(0.1,0,0.1,0)
+			
+		end)
+	end
+	
+
+	task.wait(3.1)
+	for i = 1, amount do
+		local frame = EggFrame:WaitForChild(i)
+		frame.Parent = ImageHolder
+		local image = frame:WaitForChild("Image")
+		image.Size = UDim2.new(1,0,1,0)
+		image.Rotation = 0
+		local name = frame:WaitForChild("Name")
+		name.Visible = false
+	end
+	
+	--reset gui
+	HatchGui.Enabled = false
+
+	for _, frame in pairs(RightSide:GetChildren()) do
+		if frame:IsA("Frame") and frame.Name == "HolderFrame" then
+			frame.Visible = true
+		end
+	end
+	for _, frame in pairs(LeftSide:GetChildren()) do
+		if frame:IsA("Frame") and frame.Name == "HolderFrame" then
+			frame.Visible = true
+		end
+	end
+end
+
+AutoHatchButton.MouseButton1Click:Connect(function()
+	AutoHatching = not AutoHatching
+	if AutoHatching then 
+		AutoHatchingButton.BackgroundColor3 = Color3.fromRGB(81, 236, 54)
+		AutoHatchingButton.Text = "True"
+	else
+		AutoHatchButton.BackgroundColor3 = Color3.fromRGB(255, 69, 72)
+		AutoHatchButton.Text = "False"
+	end
+
+end)
+
+local function DisplayAutoHatchingAnimation(eggName, HatchedPets, amount)
+	for _, frame in pairs(RightSide:GetChildren()) do
+		if frame:IsA("Frame") then
+			frame.Visible = false
+		end
+	end
+	for _, frame in pairs(LeftSide:GetChildren()) do
+		if frame:IsA("Frame") then 
+			frame.Visible = false
+		end
+	end
+
+	local egg = PetConfigs[eggName]
+	local eggImage = egg.Image
+
+	HatchGui.Enabled = true
+	AutoHatchFrame.Visible = true
+	AutoHatchButton.Text = "True"
+	AutoHatchButton.BackgroundColor3 = Color3.fromRGB(81, 236, 54)
+	
+	
+
+	for i = 1, amount do
+		task.spawn(function()
+			local frame = ImageHolder:WaitForChild(i)
+			local image = frame:WaitForChild("Image")
+			local name = frame:WaitForChild("Name")
+			image.Image = eggImage
+			frame.Parent = EggFrame
+			task.wait(0.3)
+			image.Rotation = -20
+			task.wait(0.3) 
+			image.Rotation = 20
+			task.wait(0.2)
+			image.Rotation = -20
+			task.wait(0.2)
+			image.Rotation = 20
+			task.wait(0.15)
+			image.Rotation = -10
+			task.wait(0.15)
+			image.Rotation = 0
+			local OrgiSize = image.Size
+			for i = 1,15 do
+				image.Size = image.Size + UDim2.new(0.01,0,0.01,0)
+				wait(0.01)
+			end
+			local pet = HatchedPets[i]
+			local petImage = pet.Image
+			local petName = pet.Name
+			name.Text = petName
+			name.Visible = true
+			image.Image = petImage
+			image.Size = OrgiSize - UDim2.new(0.1,0,0.1,0)
+
+		end)
+	end
+
+
+	task.wait(3.1)
+	for i = 1, amount do
+		local frame = EggFrame:WaitForChild(i)
+		frame.Parent = ImageHolder
+		local image = frame:WaitForChild("Image")
+		image.Size = UDim2.new(1,0,1,0)
+		image.Rotation = 0
+		local name = frame:WaitForChild("Name")
+		name.Visible = false
+	end
+	
+	if not AutoHatching then
+		HatchGui.Enabled = false
+		AutoHatchFrame.Visible = false
+
+		for _, frame in pairs(RightSide:GetChildren()) do
+			if frame:IsA("Frame") and frame.Name == "HolderFrame" then
+				frame.Visible = true
+			end
+		end
+		for _, frame in pairs(LeftSide:GetChildren()) do
+			if frame:IsA("Frame") and frame.Name == "HolderFrame" then
+				frame.Visible = true
+			end
+		end
+	end
+	
+end
+
+
+
 local function RequestHatch(eggName, amount)
 	if Hatching then return end
 	Hatching = true
@@ -157,11 +360,27 @@ local function RequestHatch(eggName, amount)
 	if success and hatchedPets then
 		for _, pet in ipairs(hatchedPets) do
 			print("Hatched Pet", pet.Name, "Cash Multiplier: ", pet.CMultiplier, "Gem Multipler: ", pet.GMultiplier)
-			
 		end
+		
+		if not AutoHatching then
+			DisplayHatchingAnimation(eggName, hatchedPets, amount)
+			task.wait(0.1)
+		else
+			DisplayAutoHatchingAnimation(eggName, hatchedPets, amount)
+		end
+		
+		
+		
+		refreshInventory()
+		print("Refreshed after hacth")
+		Hatching = false
+	else
+		task.wait(1)
+		Hatching = false
+		AutoHatching = false
+		print("Hatch failed")
 	end
-	wait(3)
-	Hatching = false
+	
 end
 
 
@@ -176,12 +395,10 @@ for _, gui in pairs(GuiFolder:GetChildren()) do
 	btn1.MouseButton1Click:Connect(function()
 		RequestHatch(gui.Name, 1)
 		task.wait(1)
-		refreshInventory()
 	end)
 	btn3.MouseButton1Click:Connect(function()
 		RequestHatch(gui.Name, 3)
 		task.wait(1)
-		refreshInventory()
 	end)
 	AutoBuy.MouseButton1Click:Connect(function()
 		AutoHatching = not AutoHatching
@@ -189,8 +406,6 @@ for _, gui in pairs(GuiFolder:GetChildren()) do
 			local amount = OwnsTripleHatch() and 3 or 1
 			RequestHatch(gui.Name, amount)
 			task.wait(1)
-			refreshInventory()
-			task.wait(2.5)
 		end
 	end)
 end

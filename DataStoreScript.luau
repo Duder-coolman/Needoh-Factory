@@ -181,6 +181,7 @@ Players.PlayerAdded:Connect(function(player)
 	MergeModule.RebuildPlot(workspace.Map.Plots:FindFirstChild(tostring(plotNum.Value)), DroppersOwned.Value)
 	StartupModule.UpdateConvertDiplay(player)
 	StartupModule.UpdateConvertUpgradeButtonDiplay(player, LastUA.Value)
+	StartupModule.UpdatePurchaseBtnDisp(plotNum.Value, DroppersOwned.Value)
 end)
 
 
