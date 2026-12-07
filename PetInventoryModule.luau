@@ -15,12 +15,19 @@ Players.PlayerAdded:Connect(function(player)
 	end)
 	if success and data then
 		print("Loaded Pet Data")
+		
+		if not data.MaxSlots then data.MaxSlots = MaxSlot end
+		if not data.MaxEquipped then data.MaxEquipped = 2 end
+		if not data.EquippedPets then data.EquippedPets = {} end
+		if not data.pets then data.pets = {} end
+		
 		playerData[player] = data
 	else
 		playerData[player] ={
 			pets = {},
 			EquippedPets = {},
-			MaxSlots = MaxSlot
+			MaxSlots = MaxSlot,
+			MaxEquipped = 2
 		}
 	end
 end)
@@ -71,4 +78,8 @@ function PetInventoryModule.GetInventory(player)
 	return data
 end
 
+
+getInventoryFunc.OnServerInvoke = function(player)
+	return PetInventoryModule.GetInventory(player)
+end
 return PetInventoryModule

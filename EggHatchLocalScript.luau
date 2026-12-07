@@ -59,6 +59,8 @@ local function refreshInventory()
 	local equipped = inv.EquippedPets or {}
 	
 	table.sort(pets, function(a, b)
+		if a.Equipped and not b.Equipped then return true end
+		if not a.Equipped and b.Equipped then return false end
 		return a.CMultiplier > b.CMultiplier
 	end)
 
@@ -131,7 +133,8 @@ local function refreshInventory()
 	end
 	
 
-	
+	local PCBE = RS:WaitForChild("PetControlBar")
+	PCBE:Fire()
 	
 	
 	
@@ -250,8 +253,8 @@ end
 AutoHatchButton.MouseButton1Click:Connect(function()
 	AutoHatching = not AutoHatching
 	if AutoHatching then 
-		AutoHatchingButton.BackgroundColor3 = Color3.fromRGB(81, 236, 54)
-		AutoHatchingButton.Text = "True"
+		AutoHatchButton.BackgroundColor3 = Color3.fromRGB(81, 236, 54)
+		AutoHatchButton.Text = "True"
 	else
 		AutoHatchButton.BackgroundColor3 = Color3.fromRGB(255, 69, 72)
 		AutoHatchButton.Text = "False"
@@ -415,6 +418,8 @@ update.OnClientEvent:Connect(function()
 	refreshInventory()
 	print("successfully refreshed after action")
 end)
-
-
+local ri = RS:WaitForChild("RefreshInventory")
+ri.Event:Connect(function()
+	refreshInventory()
+end)
 refreshInventory()
